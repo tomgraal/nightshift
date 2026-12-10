@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vifluche.nightshift",
+  "name": "Night Shift",
+  "version": "1.0.0",
+  "author": "vifluche",
+  "description": "Turns the night light on and off by itself, at set times or with the sun of your time zone",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Night Shift",
+    "description": "Night light at set times, or from sunset to sunrise",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

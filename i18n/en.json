@@ -1,0 +1,20 @@
+{
+  "title": "Night light",
+  "mode.manual": "Manual",
+  "mode.schedule": "Times",
+  "mode.sun": "Sun",
+  "manual.hint": "On and off by hand only: here, from the bar, or with omarchy toggle nightlight.",
+  "schedule.from": "From",
+  "schedule.to": "to",
+  "sun.times": "Sunset %1, sunrise %2",
+  "sun.place": "Sun of %1 (time zone %2)",
+  "sun.polarDay": "The sun doesn't set today in %1.",
+  "sun.polarNight": "The sun doesn't rise today in %1.",
+  "sun.unknown": "No place known for the time zone %1.",
+  "warmth": "Warmth",
+  "kelvin": "%1 K",
+  "tooltip.onUntil": "Night light on until %1",
+  "tooltip.offUntil": "Night light from %1",
+  "tooltip.on": "Night light on",
+  "tooltip.off": "Night light off"
+}

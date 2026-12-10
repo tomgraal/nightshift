@@ -1,0 +1,4 @@
+*~
+*.swp
+/.qmlls.ini
+node_modules/

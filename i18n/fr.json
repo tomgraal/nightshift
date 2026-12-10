@@ -1,0 +1,20 @@
+{
+  "title": "Éclairage nocturne",
+  "mode.manual": "Manuel",
+  "mode.schedule": "Horaires",
+  "mode.sun": "Soleil",
+  "manual.hint": "Allumé et éteint à la main seulement : ici, depuis la barre ou avec omarchy toggle nightlight.",
+  "schedule.from": "De",
+  "schedule.to": "à",
+  "sun.times": "Coucher %1, lever %2",
+  "sun.place": "Soleil de %1 (fuseau %2)",
+  "sun.polarDay": "Le soleil ne se couche pas aujourd'hui à %1.",
+  "sun.polarNight": "Le soleil ne se lève pas aujourd'hui à %1.",
+  "sun.unknown": "Aucun lieu connu pour le fuseau %1.",
+  "warmth": "Chaleur",
+  "kelvin": "%1 K",
+  "tooltip.onUntil": "Éclairage nocturne jusqu'à %1",
+  "tooltip.offUntil": "Éclairage nocturne à partir de %1",
+  "tooltip.on": "Éclairage nocturne allumé",
+  "tooltip.off": "Éclairage nocturne éteint"
+}
