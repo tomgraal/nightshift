@@ -1,55 +1,67 @@
 # Night Shift
 
-Un widget pour la barre d'[Omarchy](https://omarchy.org) qui allume et éteint l'éclairage nocturne tout seul : à heures fixes, ou du coucher au lever du soleil là où se trouve ton fuseau horaire.
+**A plugin for [Omarchy](https://omarchy.org) that turns the night light on and off by itself: at set times, or from sunset to sunrise wherever your time zone is.**
 
-## Dans la barre
+It is a bar widget for the Omarchy shell: a moon in the bar, and a card to set it up. It follows the Omarchy theme and language (shown here in French).
 
-- **Clic gauche** sur la lune : la carte de réglages.
-- **Clic droit** : allumer ou éteindre tout de suite.
-- **Au survol** : jusqu'à quand il reste allumé, ou à partir de quand il s'allume.
+![The Night Shift card, open under its moon in the Omarchy bar](docs/card.png)
 
-## La carte
+## In the bar
 
-- L'**interrupteur** allume ou éteint tout de suite. Ce choix tient jusqu'à la prochaine bascule prévue.
-- **Manuel** : rien d'automatique.
-- **Horaires** : de telle heure à telle heure, par quarts d'heure (− et +, ou la molette).
-- **Soleil** : du coucher au lever, calculés chaque jour pour le lieu du fuseau horaire (la ville qui lui donne son nom, d'après la table des fuseaux de tzdata). Si le fuseau change, le calcul suit.
-- **Chaleur** : de 2500 K (très chaud) à 5500 K, appliquée en direct pendant qu'on fait glisser le curseur.
+- **Left click** on the moon: the settings card.
+- **Right click**: turn the night light on or off right now.
+- **Hover**: until when it stays on, or from when it comes on.
 
-## Comment ça marche
+## The card
 
-Le widget fait lui-même les bascules à l'heure prévue avec `hyprctl hyprsunset`, et vérifie toutes les 30 secondes, ce qui rattrape aussi une mise en veille. Il ne relance jamais `hyprsunset` : deux relances rapprochées le laissent sans socket, et il ne répond plus. Il écrit aussi les mêmes horaires dans `~/.config/hypr/hyprsunset.conf`, pour le démarrage de la session. En mode manuel, il ne touche pas à un fichier qu'il n'a pas écrit lui-même.
+- The **switch** turns the night light on or off right now. That holds until the next scheduled switch.
+- **Manual**: nothing happens by itself.
+- **Times**: from one time to another, in quarter hours (− and +, or the mouse wheel).
+- **Sun**: from sunset to sunrise, worked out each day for your time zone's place (the city it is named after, from tzdata's zone table). Change the time zone and it follows.
+- **Warmth**: from 2500 K (very warm) to 5500 K, applied live while you drag the slider.
 
-Omarchy réserve son service d'éclairage nocturne à ses propres widgets : celui-ci pilote donc `hyprsunset` directement, puis demande à Omarchy de relire l'état (`omarchy-shell nightlight refresh`) pour que `omarchy toggle nightlight` et le menu restent d'accord avec lui.
+## Install
 
-Les réglages sont rangés dans l'entrée du widget dans `~/.config/omarchy/shell.json` : `mode` (`manual`, `schedule`, `sun`), `start`, `end` (`"21:00"`) et `temperature`.
-
-## Installer
+Omarchy loads plugins from `~/.config/omarchy/plugins/`:
 
 ```bash
 git clone https://github.com/tomgraal/nightshift.git ~/.config/omarchy/plugins/vifluche.nightshift
 omarchy bar put vifluche.nightshift --after omarchy.indicators
 ```
 
-L'indicateur d'éclairage nocturne d'Omarchy devient alors redondant. Pour le masquer en gardant les autres :
+Omarchy's own night light indicator is then redundant. To hide it and keep the other indicators:
 
 ```bash
 omarchy bar set omarchy.indicators items '["PasswordlessSudo","PasswordlessLogin","ScreenRecording","RemoteSession","Reminder","Dnd","StayAwake"]' --json
 ```
 
-Après une modification du code, redémarre le shell (`omarchy restart shell`) : le rechargement à chaud ne recrée pas ce widget.
-
-## Raccourcis
+## Keybindings
 
 ```bash
-omarchy-shell vifluche.nightshift toggle   # ouvrir ou fermer la carte
-omarchy-shell vifluche.nightshift light    # allumer ou éteindre tout de suite
+omarchy-shell vifluche.nightshift toggle   # open or close the card
+omarchy-shell vifluche.nightshift light    # turn the night light on or off now
 ```
 
-## Tests
+## How it works
+
+The widget does the switching itself at the scheduled times, through `hyprctl hyprsunset`, and checks every 30 seconds, which also catches up after a suspend. It never restarts `hyprsunset`: two restarts close together leave it running without its socket, deaf to every command. It also writes the same times into `~/.config/hypr/hyprsunset.conf`, for the start of the session. In manual mode it leaves alone a file it did not write.
+
+Omarchy keeps its night light service for its own widgets, so this plugin drives `hyprsunset` directly, then asks Omarchy to read the state again (`omarchy-shell nightlight refresh`), so that `omarchy toggle nightlight` and the Omarchy menu stay in step with it.
+
+Settings live in the widget's entry in `~/.config/omarchy/shell.json`: `mode` (`manual`, `schedule`, `sun`), `start` and `end` (`"21:00"`), and `temperature`.
+
+## Development
+
+After changing the code, restart the shell with `omarchy restart shell`: hot reloading doesn't recreate this widget.
+
+The tests cover the sun times (Paris in December and June, polar night), reading the zone table, schedules that cross midnight, and the file written for hyprsunset:
 
 ```bash
 node tests/model.test.js
 ```
 
-Ils couvrent le calcul du soleil (Paris en décembre et en juin, la nuit polaire), la lecture de la table des fuseaux, les horaires qui passent minuit et le fichier écrit pour hyprsunset.
+The interface is translated into English and French (`i18n/`). Other languages fall back to English.
+
+## License
+
+MIT
