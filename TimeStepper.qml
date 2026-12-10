@@ -17,7 +17,8 @@ Row {
 
   spacing: Style.space(4)
 
-  function move(direction) {
+  // Not "move": a Row already has a move transition by that name.
+  function stepBy(direction) {
     var next = (Math.round(root.minutes / root.step) * root.step + direction * root.step + 1440) % 1440
     root.edited(next)
   }
@@ -26,7 +27,7 @@ Row {
     text: "−"
     bordered: true
     foreground: root.foreground
-    onClicked: root.move(-1)
+    onClicked: root.stepBy(-1)
   }
 
   Text {
@@ -42,7 +43,7 @@ Row {
 
     WheelHandler {
       acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-      onWheel: function(event) { root.move(event.angleDelta.y > 0 ? 1 : -1) }
+      onWheel: function(event) { root.stepBy(event.angleDelta.y > 0 ? 1 : -1) }
     }
   }
 
@@ -50,6 +51,6 @@ Row {
     text: "+"
     bordered: true
     foreground: root.foreground
-    onClicked: root.move(1)
+    onClicked: root.stepBy(1)
   }
 }

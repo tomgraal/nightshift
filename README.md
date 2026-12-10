@@ -2,7 +2,7 @@
 
 **A plugin for [Omarchy](https://omarchy.org) that turns the night light on and off by itself: at set times, or from sunset to sunrise wherever your time zone is.**
 
-It is a bar widget for the Omarchy shell: a moon in the bar, and a card to set it up. It follows the Omarchy theme and language (shown here in French).
+It is a bar widget for the Omarchy shell (4.5 / 4.6+, Qt 6.12): a moon in the bar, and a card to set it up. It works on a bar at any edge, top, bottom, left or right, and follows the Omarchy theme and language (shown here in French).
 
 ![The Night Shift card, open under its moon in the Omarchy bar](docs/card.png)
 
@@ -58,6 +58,13 @@ The tests cover the sun times (Paris in December and June, polar night), reading
 
 ```bash
 node tests/model.test.js
+```
+
+`tests/lint.sh` lints the QML the way Omarchy lints its own shell: against the installed shell's `qs.*` modules, with its `.qmllint.ini`, and no warning allowed. A bare `qmllint -I "$OMARCHY_PATH/shell"` can't find those modules, which Quickshell only makes up at run time, so it only reports that.
+
+```bash
+tests/lint.sh
+omarchy plugin validate .
 ```
 
 The interface is translated into English and French (`i18n/`). Other languages fall back to English.

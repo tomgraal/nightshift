@@ -17,10 +17,13 @@ import "Model.js" as Model
 BarWidget {
   id: root
   moduleName: "vifluche.nightshift"
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // A single icon on any bar: across the whole width of a left or right bar
+  // and one icon slot down it, or one icon slot along a top or bottom bar and
+  // its whole height. The card opens on the side away from the bar's edge.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
-  Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   // Settings, from this widget's entry in shell.json.
   readonly property string mode: Model.normalizedMode(setting("mode", "manual"))
@@ -51,8 +54,8 @@ BarWidget {
 
   function persist(values) {
     var entry = { id: root.moduleName }
-    for (var key in root.settings) if (key !== "id") entry[key] = root.settings[key]
-    for (var k in values) entry[k] = values[k]
+    for (const key in root.settings) if (key !== "id") entry[key] = root.settings[key]
+    for (const k in values) entry[k] = values[k]
     root.settings = entry
     if (root.bar && root.bar.shell && typeof root.bar.shell.updateEntryInline === "function")
       root.bar.shell.updateEntryInline(root.moduleName, entry)
@@ -196,7 +199,7 @@ BarWidget {
   FileView { id: zoneTableOld; path: "/usr/share/zoneinfo/zone.tab"; printErrors: false; blockLoading: true }
 
   // For keybindings: omarchy-shell vifluche.nightshift toggle (the card), light (on or off now).
-  ShellIpc {
+  Commons.ShellIpc {
     target: "vifluche.nightshift"
     function toggle(): void { root.refresh(); root.popupOpen = !root.popupOpen }
     function open(): void { root.refresh(); root.popupOpen = true }
@@ -215,7 +218,7 @@ BarWidget {
                    : strings.t("tooltip.offUntil").arg(Model.formatTime(night.start))
   }
 
-  WidgetButton {
+  BarIconButton {
     id: button
     anchors.fill: parent
     bar: root.bar
