@@ -27,7 +27,7 @@ Les réglages sont rangés dans l'entrée du widget dans `~/.config/omarchy/shel
 ## Installer
 
 ```bash
-git clone <ce dépôt> ~/.config/omarchy/plugins/vifluche.nightshift
+git clone https://github.com/tomgraal/nightshift.git ~/.config/omarchy/plugins/vifluche.nightshift
 omarchy bar put vifluche.nightshift --after omarchy.indicators
 ```
 
